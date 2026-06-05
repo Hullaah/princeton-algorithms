@@ -27,5 +27,5 @@ replay_pid*
 .lift/
 # input files
 *.txt
-*.iml
-*.png
+# starter files
+*.zip
