@@ -1,1 +1,1 @@
-# Algorithms
+# Princeton Algorithms
