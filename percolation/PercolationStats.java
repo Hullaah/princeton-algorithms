@@ -60,7 +60,7 @@ public class PercolationStats {
         System.out.println("mean    =   " + s.mean());
         System.out.println("stddev  =   " + s.stddev());
         System.out.println(
-                "95%% confidence interval =   [" + s.confidenceLo() + ", " + s.confidenceHi()
+                "95% confidence interval =   [" + s.confidenceLo() + ", " + s.confidenceHi()
                         + "]");
     }
 }
