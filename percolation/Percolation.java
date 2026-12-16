@@ -41,96 +41,15 @@ public class Percolation {
     public void open(int row, int col) {
         if (isOpen(row, col))
             return;
-        if (row == 1 && col == 1) {
-            if (isOpen(row + 1, col)) {
-                sites.union(site(row + 1, col), site(row, col));
-            }
-            if (isOpen(row, col + 1)) {
-                sites.union(site(row, col + 1), site(row, col));
-            }
-        }
-        else if (row == 1 && col == numberOfGrids) {
-            if (isOpen(row + 1, col)) {
-                sites.union(site(row + 1, col), site(row, col));
-            }
-            if (isOpen(row, col - 1)) {
-                sites.union(site(row, col - 1), site(row, col));
-            }
-        }
-        else if (row == numberOfGrids && col == 1) {
-            if (isOpen(row, col + 1)) {
-                sites.union(site(row, col + 1), site(row, col));
-            }
-            if (isOpen(row - 1, col)) {
-                sites.union(site(row - 1, col), site(row, col));
-            }
-        }
-        else if (row == numberOfGrids && col == numberOfGrids) {
-            if (isOpen(row - 1, col)) {
-                sites.union(site(row - 1, col), site(row, col));
-            }
-            if (isOpen(row, col - 1)) {
-                sites.union(site(row, col - 1), site(row, col));
-            }
-        }
-        else if (col == 1) {
-            if (isOpen(row + 1, col)) {
-                sites.union(site(row + 1, col), site(row, col));
-            }
-            if (isOpen(row - 1, col)) {
-                sites.union(site(row - 1, col), site(row, col));
-            }
-            if (isOpen(row, col + 1)) {
-                sites.union(site(row, col + 1), site(row, col));
-            }
-        }
-        else if (col == numberOfGrids) {
-            if (isOpen(row + 1, col)) {
-                sites.union(site(row + 1, col), site(row, col));
-            }
-            if (isOpen(row - 1, col)) {
-                sites.union(site(row - 1, col), site(row, col));
-            }
-            if (isOpen(row, col - 1)) {
-                sites.union(site(row, col - 1), site(row, col));
-            }
-        }
-        else if (row == 1) {
-            if (isOpen(row + 1, col)) {
-                sites.union(site(row + 1, col), site(row, col));
-            }
-            if (isOpen(row, col + 1)) {
-                sites.union(site(row, col + 1), site(row, col));
-            }
-            if (isOpen(row, col - 1)) {
-                sites.union(site(row, col - 1), site(row, col));
-            }
-        }
-        else if (row == numberOfGrids) {
-            if (isOpen(row - 1, col)) {
-                sites.union(site(row - 1, col), site(row, col));
-            }
-            if (isOpen(row, col + 1)) {
-                sites.union(site(row, col + 1), site(row, col));
-            }
-            if (isOpen(row, col - 1)) {
-                sites.union(site(row, col - 1), site(row, col));
-            }
-        }
-        else {
-            if (isOpen(row + 1, col)) {
-                sites.union(site(row + 1, col), site(row, col));
-            }
-            if (isOpen(row - 1, col)) {
-                sites.union(site(row - 1, col), site(row, col));
-            }
-            if (isOpen(row, col - 1)) {
-                sites.union(site(row, col - 1), site(row, col));
-            }
-            if (isOpen(row, col + 1)) {
-                sites.union(site(row, col + 1), site(row, col));
-            }
-        }
+        if (row > 1 && isOpen(row - 1, col))
+            sites.union(site(row - 1, col), site(row, col));
+        if (row < numberOfGrids && isOpen(row + 1, col))
+            sites.union(site(row + 1, col), site(row, col));
+        if (col > 1 && isOpen(row, col - 1))
+            sites.union(site(row, col - 1), site(row, col));
+        if (col < numberOfGrids && isOpen(row, col + 1))
+            sites.union(site(row, col + 1), site(row, col));
+
         openIndicator[site(row, col)] = true;
         numberOfOpenSites++;
     }
