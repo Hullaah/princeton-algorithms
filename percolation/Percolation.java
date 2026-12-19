@@ -19,20 +19,25 @@ public class Percolation {
             throw new IllegalArgumentException("Grid must be > 0");
         }
 
-        openIndicator = new boolean[n * n + 2];
-        numberOfGrids = n;
+        int firstHiddenSite = n * n + 1;
+        int lastHiddenSite = n * (n - 1);
+        int totalSites = n * (n + 1) + 2;
 
-        sites = new WeightedQuickUnionUF(n * n + 2);
-        virtualTopSite = 0;
-        virtualBottomSite = n * n + 1;
+        numberOfGrids = n;
+        openIndicator = new boolean[totalSites];
+
+        virtualBottomSite = totalSites - 1;
         openIndicator[virtualBottomSite] = true;
+        virtualTopSite = 0;
         openIndicator[virtualTopSite] = true;
 
+
+        sites = new WeightedQuickUnionUF(totalSites);
         for (int i = 1; i <= n; i++) {
             sites.union(virtualTopSite, i);
         }
 
-        for (int i = n * n - n + 1; i <= n * n; i++) {
+        for (int i = firstHiddenSite; i <= lastHiddenSite; i++) {
             sites.union(virtualBottomSite, i);
         }
     }
